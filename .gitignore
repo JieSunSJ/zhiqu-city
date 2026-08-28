@@ -1,0 +1,31 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Backend
+backend/**/target/
+backend/**/*.class
+backend/**/*.jar
+backend/**/*.war
+backend/tmp_*.py
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+*.log
+npm-debug.log*
+
+# Local / secrets
+.env
+.env.*
+!.env.example
+
+backend/temp_output.json
+backend/verify.json
+backend/BcryptGen.class
