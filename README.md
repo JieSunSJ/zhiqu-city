@@ -126,8 +126,7 @@ backend/
 `backend/zhiqusocial-web/src/main/resources/db/`
 
 - `schema.sql`：库表结构（用户、帖子、评论、点赞、活动、报名等）
-- `seed_demo.sql` / `seed_demo.py`：可选演示数据
-- 其他脚本用于本地库环境检查或业务自测
+- `seed_demo.sql`：可选演示数据
 
 默认开发库名：`zhiqusocial`（MySQL `3306`）。Redis 用于点赞缓存，需与 `application.yml` 中配置一致。
 
