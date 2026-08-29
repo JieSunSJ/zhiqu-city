@@ -30,7 +30,8 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
     public Activity createActivity(Long userId, Activity activity) {
         activity.setUserId(userId);
         activity.setCurrentParticipants(0);
-        activity.setStatus(1);
+        // 新活动默认待审核，管理员通过后变为进行中
+        activity.setStatus(0);
         baseMapper.insert(activity);
         return activity;
     }
@@ -53,6 +54,8 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
                     .or()
                     .like(Activity::getCity, kw));
         }
+        // 前台列表默认只展示进行中/已结束，待审核对普通用户隐藏
+        wrapper.in(Activity::getStatus, 1, 2);
         wrapper.orderByDesc(Activity::getCreateTime);
 
         Page<Activity> page = baseMapper.selectPage(new Page<>(pageNum, pageSize), wrapper);
@@ -78,7 +81,10 @@ public class ActivityServiceImpl extends ServiceImpl<ActivityMapper, Activity> i
         if (activity == null) {
             throw new RuntimeException("活动不存在");
         }
-        if (activity.getStatus() != 1) {
+        if (activity.getStatus() == null || activity.getStatus() != 1) {
+            if (activity.getStatus() != null && activity.getStatus() == 0) {
+                throw new RuntimeException("活动尚未通过审核");
+            }
             throw new RuntimeException("活动已结束或已取消");
         }
         if (activity.getMaxParticipants() != null

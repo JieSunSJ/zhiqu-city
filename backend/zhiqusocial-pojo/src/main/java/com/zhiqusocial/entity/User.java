@@ -27,6 +27,9 @@ public class User {
     /** 个人简介 */
     private String intro;
 
+    /** 角色：0普通用户 1管理员 */
+    private Integer role;
+
     private Integer status;
 
     @TableLogic

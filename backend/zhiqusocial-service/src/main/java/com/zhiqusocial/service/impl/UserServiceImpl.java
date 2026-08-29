@@ -33,6 +33,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setNickname(request.getNickname() != null ? request.getNickname() : request.getUsername());
         user.setCity(request.getCity());
         user.setStatus(1);
+        user.setRole(0);
 
         baseMapper.insert(user);
 

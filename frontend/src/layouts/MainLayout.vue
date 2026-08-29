@@ -35,6 +35,12 @@
                 <el-dropdown-item @click="$router.push('/profile')">
                   <el-icon><User /></el-icon> 个人中心
                 </el-dropdown-item>
+                <el-dropdown-item
+                  v-if="userStore.userInfo?.role === 1"
+                  @click="$router.push('/admin')"
+                >
+                  管理后台
+                </el-dropdown-item>
                 <el-dropdown-item divided @click="handleLogout">
                   <el-icon><SwitchButton /></el-icon> 退出登录
                 </el-dropdown-item>

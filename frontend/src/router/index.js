@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '@/stores/user'
 
 const routes = [
   {
@@ -22,7 +23,7 @@ const routes = [
         path: 'post/create',
         name: 'CreatePost',
         component: () => import('@/views/CreatePost.vue'),
-        meta: { title: '发布帖子' }
+        meta: { title: '发布帖子', requiresAuth: true }
       },
       {
         path: 'post/:id',
@@ -40,7 +41,7 @@ const routes = [
         path: 'activity/create',
         name: 'CreateActivity',
         component: () => import('@/views/CreateActivity.vue'),
-        meta: { title: '创建活动' }
+        meta: { title: '创建活动', requiresAuth: true }
       },
       {
         path: 'activity/:id',
@@ -52,7 +53,38 @@ const routes = [
         path: 'profile',
         name: 'Profile',
         component: () => import('@/views/Profile.vue'),
-        meta: { title: '个人中心' }
+        meta: { title: '个人中心', requiresAuth: true }
+      }
+    ]
+  },
+  {
+    path: '/admin',
+    component: () => import('@/layouts/AdminLayout.vue'),
+    meta: { requiresAuth: true, requiresAdmin: true },
+    children: [
+      {
+        path: '',
+        name: 'AdminDashboard',
+        component: () => import('@/views/admin/AdminDashboard.vue'),
+        meta: { title: '管理概览', requiresAuth: true, requiresAdmin: true }
+      },
+      {
+        path: 'users',
+        name: 'AdminUsers',
+        component: () => import('@/views/admin/AdminUsers.vue'),
+        meta: { title: '用户管理', requiresAuth: true, requiresAdmin: true }
+      },
+      {
+        path: 'posts',
+        name: 'AdminPosts',
+        component: () => import('@/views/admin/AdminPosts.vue'),
+        meta: { title: '帖子管理', requiresAuth: true, requiresAdmin: true }
+      },
+      {
+        path: 'activities',
+        name: 'AdminActivities',
+        component: () => import('@/views/admin/AdminActivities.vue'),
+        meta: { title: '活动审核', requiresAuth: true, requiresAdmin: true }
       }
     ]
   },
@@ -65,6 +97,27 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes
+})
+
+router.beforeEach(async (to) => {
+  document.title = to.meta.title ? `${to.meta.title} - 志趣同城` : '志趣同城'
+  const userStore = useUserStore()
+
+  if (to.meta.requiresAuth && !userStore.token) {
+    return { path: '/login', query: { redirect: to.fullPath } }
+  }
+
+  if (to.meta.requiresAdmin) {
+    if (!userStore.token) {
+      return { path: '/login', query: { redirect: to.fullPath } }
+    }
+    if (!userStore.userInfo) {
+      await userStore.fetchUserInfo()
+    }
+    if (userStore.userInfo?.role !== 1) {
+      return { path: '/home' }
+    }
+  }
 })
 
 export default router

@@ -25,9 +25,10 @@ public class UserController {
     public Result<User> updateUserInfo(@RequestBody User user, Authentication authentication) {
         Long userId = (Long) authentication.getPrincipal();
         user.setId(userId);
-        // 不允许修改用户名和密码
+        // 不允许修改用户名、密码、角色
         user.setUsername(null);
         user.setPassword(null);
+        user.setRole(null);
         userService.updateById(user);
         return Result.ok(userService.getUserById(userId));
     }
