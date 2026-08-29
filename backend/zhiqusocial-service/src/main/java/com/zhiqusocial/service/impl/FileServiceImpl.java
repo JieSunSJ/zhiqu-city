@@ -6,6 +6,7 @@ import com.zhiqusocial.config.OssProperties;
 import com.zhiqusocial.service.FileService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -24,11 +25,16 @@ public class FileServiceImpl implements FileService {
             "image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"
     );
 
-    private final OSS ossClient;
+    private final ObjectProvider<OSS> ossClientProvider;
     private final OssProperties ossProperties;
 
     @Override
     public String uploadImage(MultipartFile file, String folder) {
+        OSS ossClient = ossClientProvider.getIfAvailable();
+        if (ossClient == null) {
+            throw new RuntimeException("未配置阿里云 OSS，无法上传图片");
+        }
+
         if (file == null || file.isEmpty()) {
             throw new RuntimeException("请选择要上传的图片");
         }

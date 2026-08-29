@@ -4,7 +4,8 @@
 
 **后端地址：** `http://localhost:8080`  
 **接口前缀：** `http://localhost:8080/api`  
-**前端访问：** `http://localhost:3000`（开发环境通过代理转发 `/api` 到后端）
+**前端访问：** `http://localhost:3000`（开发环境通过代理转发 `/api` 到后端）  
+**服务器 Docker 部署：** 见仓库根目录 [`DEPLOY.md`](./DEPLOY.md)（推荐 Ubuntu + `docker compose up -d --build`）
 
 ---
 
